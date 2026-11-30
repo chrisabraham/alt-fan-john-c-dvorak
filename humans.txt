@@ -1,0 +1,10 @@
+/* TEAM */
+Maintainer: Chris Abraham
+Contact: cja@well.com
+Location: Arlington, Virginia, USA
+
+/* SITE */
+Standards: HTML5, CSS
+Software: Hand-written static HTML, served from GitHub Pages
+Last update: 2026-11-30
+License: Page text, CC BY 4.0

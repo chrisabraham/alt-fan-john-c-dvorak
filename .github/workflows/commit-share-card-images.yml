@@ -1,0 +1,29 @@
+name: Commit share-card images
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  commit-images:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode the PNG and ICO assets
+        run: python3 tools/decode_assets.py
+      - name: Commit the images if they are not already on the branch
+        run: |
+          git config user.name "Chris Abraham"
+          git config user.email "chris@gerriscorp.com"
+          git add og-card.png og-card-memoriam.png apple-touch-icon.png favicon.ico favicon-32.png
+          if git diff --cached --quiet; then
+            echo "Images already present and current."
+          else
+            git commit -m "Brock: add PNG share cards and favicons [skip ci]"
+            git push
+          fi
